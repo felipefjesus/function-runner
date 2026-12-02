@@ -427,3 +427,7 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Function Runner - arquivo de save local e saida compilada do instalador
+hiscores.dat
+installer/Output/
