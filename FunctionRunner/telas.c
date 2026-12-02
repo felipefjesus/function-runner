@@ -166,25 +166,65 @@ void desenhar_tela_pausa(const Jogo* j, const Recursos* r) {
     desenhar_botao_menu(r->fonte, 280, 370, 520, 422, "Menu Principal", 2, j->mouse_x, j->mouse_y);
 }
 
+static ALLEGRO_COLOR cor_do_rank(char rank) {
+    switch (rank) {
+        case 'S': return al_map_rgb(255, 220, 70);
+        case 'A': return al_map_rgb(100, 245, 150);
+        case 'B': return al_map_rgb(110, 200, 255);
+        case 'C': return al_map_rgb(245, 160, 90);
+        default:  return al_map_rgb(160, 170, 190);
+    }
+}
+
 void desenhar_tela_vitoria(const Jogo* j, const Recursos* r) {
     const Fase* f = &FASES[j->fase_atual];
+    const ResultadoFase* res = &j->ultimo_resultado;
     char formula[96];
     char info[96];
+    char texto_rank[4];
 
     al_draw_filled_rectangle(0, 0, LARGURA, ALTURA, al_map_rgba(0, 30, 15, 160));
-    desenhar_painel(130, 130, 670, 480, al_map_rgb(80, 230, 140));
-    al_draw_text(r->fonte_titulo, al_map_rgb(110, 255, 160), 400, 155, ALLEGRO_ALIGN_CENTRE, "SALA CONCLUÍDA!");
+    desenhar_painel(100, 80, 700, 515, al_map_rgb(80, 230, 140));
+    al_draw_text(r->fonte_titulo, al_map_rgb(110, 255, 160), 400, 100, ALLEGRO_ALIGN_CENTRE, "SALA CONCLUÍDA!");
 
     montar_formula(f->tipo, j->coef_solido, formula, sizeof(formula));
     snprintf(info, sizeof(info), "Função utilizada: %s", formula);
-    al_draw_text(r->fonte, al_map_rgb(255, 225, 90), 400, 235, ALLEGRO_ALIGN_CENTRE, info);
+    al_draw_text(r->fonte, al_map_rgb(255, 225, 90), 400, 158, ALLEGRO_ALIGN_CENTRE, info);
 
-    snprintf(info, sizeof(info), "Tempo restante: %d s   |   Tentativas: %d", (int)ceilf(j->tempo_restante), j->tentativas);
-    al_draw_text(r->fonte_pequena, al_map_rgb(210, 235, 220), 400, 290, ALLEGRO_ALIGN_CENTRE, info);
+    snprintf(info, sizeof(info), "Tempo restante: %d s   |   Tentativas: %d   |   Projeções: %d",
+             (int)ceilf(j->tempo_restante), j->tentativas, j->projecoes);
+    al_draw_text(r->fonte_pequena, al_map_rgb(210, 235, 220), 400, 192, ALLEGRO_ALIGN_CENTRE, info);
 
-    desenhar_botao_menu(r->fonte, 150, 380, 310, 430, "Próxima", 1, j->mouse_x, j->mouse_y);
-    desenhar_botao_menu(r->fonte, 320, 380, 480, 430, "Repetir", 0, j->mouse_x, j->mouse_y);
-    desenhar_botao_menu(r->fonte, 490, 380, 650, 430, "Menu", 2, j->mouse_x, j->mouse_y);
+    // Quadro com o detalhamento da pontuacao e o Rank final (Cartao 13)
+    al_draw_filled_rounded_rectangle(135, 224, 665, 396, 10, 10, al_map_rgba(24, 34, 54, 220));
+    al_draw_rounded_rectangle(135, 224, 665, 396, 10, 10, al_map_rgb(70, 140, 110), 2.0f);
+
+    snprintf(info, sizeof(info), "Pontos de tempo: +%d", res->pontos_tempo);
+    al_draw_text(r->fonte_pequena, al_map_rgb(220, 235, 245), 158, 242, 0, info);
+
+    snprintf(info, sizeof(info), "Bônus de tentativas: +%d", res->bonus_tentativas);
+    al_draw_text(r->fonte_pequena, al_map_rgb(140, 240, 175), 158, 268, 0, info);
+
+    snprintf(info, sizeof(info), "Penalidades: -%d", res->penalidades);
+    al_draw_text(r->fonte_pequena, al_map_rgb(245, 145, 145), 158, 294, 0, info);
+
+    al_draw_line(158, 326, 485, 326, al_map_rgb(70, 100, 130), 1.5f);
+
+    snprintf(info, sizeof(info), "Pontuação Total: %d pts", res->total);
+    al_draw_text(r->fonte, al_map_rgb(255, 230, 110), 158, 340, 0, info);
+
+    // Caixa do Rank S, A, B ou C
+    ALLEGRO_COLOR cor_rank = cor_do_rank(res->rank);
+    al_draw_filled_rounded_rectangle(515, 242, 645, 378, 10, 10, al_map_rgba(12, 18, 32, 230));
+    al_draw_rounded_rectangle(515, 242, 645, 378, 10, 10, cor_rank, 2.5f);
+    al_draw_text(r->fonte_pequena, al_map_rgb(200, 210, 230), 580, 256, ALLEGRO_ALIGN_CENTRE, "RANK");
+    snprintf(texto_rank, sizeof(texto_rank), "%c", res->rank);
+    al_draw_text(r->fonte_titulo, cor_rank, 580, 296, ALLEGRO_ALIGN_CENTRE, texto_rank);
+
+    const char* texto_avancar = (j->fase_atual + 1 < NUM_FASES) ? "Próxima" : "Finalizar";
+    desenhar_botao_menu(r->fonte, 150, 432, 310, 482, texto_avancar, 1, j->mouse_x, j->mouse_y);
+    desenhar_botao_menu(r->fonte, 320, 432, 480, 482, "Repetir", 0, j->mouse_x, j->mouse_y);
+    desenhar_botao_menu(r->fonte, 490, 432, 650, 482, "Menu", 2, j->mouse_x, j->mouse_y);
 }
 
 void desenhar_tela_game_over(const Jogo* j, const Recursos* r) {
@@ -262,7 +302,7 @@ void processar_clique_telas(Jogo* j, int mx, int my) {
             break;
 
         case VITORIA:
-            if (my >= 380 && my <= 430) {
+            if (my >= 432 && my <= 482) {
                 if (mx >= 150 && mx <= 310) {
                     if (j->fase_atual + 1 < NUM_FASES) iniciar_fase(j, j->fase_atual + 1);
                     else j->estado = FIM_DE_JOGO;

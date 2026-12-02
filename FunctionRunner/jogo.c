@@ -57,6 +57,7 @@ void reiniciar_fase(Jogo* j) {
 
     j->tempo_restante = f->tempo_limite;
     j->tentativas++;
+    j->projecoes = 0;
     j->estado = JOGANDO;
 }
 
@@ -213,7 +214,8 @@ void atualizar_jogo(Jogo* j, float dt) {
     // Chegada na porta de saida da plataforma direita
     float topo_dir = unidade_para_px_y(f->origem_y, f->altura_direita);
     if (jogador_na_porta(j->jogador.x, j->jogador.y, j->jogador.no_chao, topo_dir)) {
-        j->estado = (j->fase_atual == NUM_FASES - 1) ? FIM_DE_JOGO : VITORIA;
+        j->ultimo_resultado = calcular_pontuacao_fase(j->tempo_restante, f->tempo_limite, j->tentativas, j->projecoes);
+        j->estado = VITORIA;
     }
 }
 

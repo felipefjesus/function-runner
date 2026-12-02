@@ -23,6 +23,7 @@ void confirmar_funcao(Jogo* j) {
         j->coef_solido[i] = j->coef[i];
     }
     j->rampa_solida = true;
+    j->projecoes++;
     j->modal_aberta = false;
 }
 

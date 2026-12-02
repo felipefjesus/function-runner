@@ -7,6 +7,7 @@
 #include "configuracao.h"
 #include "fase.h"
 #include "jogador.h"
+#include "pontuacao.h"
 
 // Recursos graficos e fontes carregados na inicializacao
 typedef struct {
@@ -36,6 +37,8 @@ typedef struct {
     float coef_solido[MAX_COEF];
     float tempo_restante;
     int tentativas;
+    int projecoes;
+    ResultadoFase ultimo_resultado;
     MotivoDerrota motivo;
     int mouse_x;
     int mouse_y;
