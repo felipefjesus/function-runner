@@ -5,7 +5,7 @@
 #define MyAppName "Function Runner - Graph Parkour"
 #define MyAppShortName "Function Runner"
 #define MyAppVersion "1.0.0"
-#define MyAppPublisher "Projeto Integrador II - Ciencia da Computacao"
+#define MyAppPublisher "EFM SOFTWARE DEVELOPMENT"
 #define MyAppExeName "FunctionRunner.exe"
 #define ReleaseDir "..\FunctionRunner\x64\Release"
 
@@ -14,6 +14,8 @@ AppId={{4EE6B5AF-74CF-4E0C-AA28-970AD1337B78}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
+SetupIconFile=..\FunctionRunner\icone.ico
+UninstallDisplayIcon={app}\{#MyAppExeName}
 ; Instala na pasta local do usuario para permitir gravacao de hiscores.dat sem exigir administrador
 DefaultDirName={localappdata}\FunctionRunner
 DefaultGroupName={#MyAppShortName}

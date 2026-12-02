@@ -11,7 +11,7 @@
 
 <br />
 
-[![Baixar Instalador Windows](https://img.shields.io/badge/⬇%20BAIXAR%20INSTALADOR%20WINDOWS-Setup__FunctionRunner.exe%20(5.4%20MB)-2EA043?style=for-the-badge)](https://github.com/felipefjesus/function-runner/raw/main/release/Setup_FunctionRunner.exe)
+[![Baixar Instalador Windows (.msi)](https://img.shields.io/badge/⬇%20BAIXAR%20INSTALADOR%20WINDOWS-InstaladorFunctionRunner.msi%20(4.6%20MB)-2EA043?style=for-the-badge)](https://github.com/felipefjesus/function-runner/raw/main/release/InstaladorFunctionRunner.msi)
 
 <br />
 
@@ -33,8 +33,8 @@ Em cada sala do laboratório, há um vão sobre um tanque de ácido separando a 
 
 Não é necessário instalar o Visual Studio nem o Allegro para jogar. O instalador oficial já empacota o executável compilado em `Release x64`, todas as DLLs do Allegro 5.2, runtime C e a pasta `assets/` completa:
 
-1. Baixe o instalador oficial clicando aqui: **[Setup_FunctionRunner.exe](https://github.com/felipefjesus/function-runner/raw/main/release/Setup_FunctionRunner.exe)** *(também disponível em [`release/Setup_FunctionRunner.exe`](release/Setup_FunctionRunner.exe))*.
-2. Execute o assistente de instalação (não exige privilégios de administrador — instala em `%LOCALAPPDATA%\FunctionRunner` para salvar seus recordes localmente).
+1. Baixe o instalador oficial clicando aqui: **[InstaladorFunctionRunner.msi](https://github.com/felipefjesus/function-runner/raw/main/release/InstaladorFunctionRunner.msi)** *(também disponível em [`release/InstaladorFunctionRunner.msi`](release/InstaladorFunctionRunner.msi))*.
+2. Execute o assistente de instalação `.msi` (não exige privilégios de administrador — instala em `%LOCALAPPDATA%\EFM SOFTWARE DEVELOPMENT\Function Runner` para salvar seus recordes localmente e pode ser desinstalado em *Configurações → Aplicativos*).
 3. Abra o **Function Runner** pelo atalho criado no Menu Iniciar ou na Área de Trabalho e jogue!
 
 ---
@@ -126,9 +126,11 @@ function-runner/
 │   ├── assets/                 # Sprites PNG, fontes JetBrainsMono TTF e áudios WAV leves
 │   └── FunctionRunner.sln      # Solution e projeto Visual Studio (Allegro 5.2.11.3 via NuGet)
 ├── installer/
-│   └── FunctionRunner.iss      # Script Inno Setup para gerar o instalador Windows
+│   ├── InstaladorFunctionRunner.wxs # Manifesto WiX 5 para gerar o instalador único (.msi x64)
+│   ├── licenca.rtf                  # Termos exibidos no assistente de instalação
+│   └── FunctionRunner.iss           # Script alternativo Inno Setup
 ├── release/
-│   └── Setup_FunctionRunner.exe # Instalador Windows pronto para uso (Release x64 + DLLs + assets)
+│   └── InstaladorFunctionRunner.msi # Instalador Windows único (.msi x64 + DLLs + ícone + assets)
 └── docs/
     └── screenshots/            # Capturas visuais utilizadas neste README
 ```
@@ -152,16 +154,16 @@ function-runner/
 4. Selecione a configuração **Release | x64** (ou **Debug | x64**) e compile (`Ctrl + Shift + B`).
    - Os arquivos da pasta `assets/` e as DLLs do Allegro são copiados automaticamente para o diretório de saída.
 
-### Regerando o Instalador Windows
-Com o projeto compilado em `Release | x64`, execute o Inno Setup sobre o script versionado:
+### Regerando o Instalador Windows (`.msi`)
+Com o projeto compilado em `Release | x64` e o [WiX Toolset v5](https://wixtoolset.org/) instalado:
 ```bash
-ISCC.exe installer\FunctionRunner.iss
+cd installer
+wix build InstaladorFunctionRunner.wxs -ext WixToolset.UI.wixext -arch x64 -culture pt-BR -o Output\InstaladorFunctionRunner.msi
 ```
-O instalador será gerado em `installer\Output\Setup_FunctionRunner.exe`.
 
 ---
 
-## Equipe
+## Equipe — EFM SOFTWARE DEVELOPMENT
 
 Projeto Integrador II — Ciência da Computação (2º Semestre):
 

@@ -431,5 +431,6 @@ FodyWeavers.xsd
 # Function Runner - arquivo de save local e saida compilada do instalador
 hiscores.dat
 installer/Output/
+entrega_blackboard/
 !/release/
-!/release/Setup_FunctionRunner.exe
+!/release/InstaladorFunctionRunner.msi

@@ -1,0 +1,157 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Function Runner - Graph Parkour"
+           Manufacturer="EFM SOFTWARE DEVELOPMENT"
+           Version="1.0.0.0"
+           UpgradeCode="4EE6B5AF-74CF-4E0C-AA28-970AD1337B78"
+           Language="1046"
+           Scope="perUser"
+           Compressed="yes"
+           InstallerVersion="500">
+
+    <MajorUpgrade DowngradeErrorMessage="Uma versão mais recente do Function Runner já está instalada." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- Icone exibido em Configuracoes -> Aplicativos e nos atalhos -->
+    <Icon Id="AppIcon.ico" SourceFile="..\FunctionRunner\icone.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPCOMMENTS" Value="Projeto Integrador II - Felipe Fragoso, Enzo Bradaschia e Miguel Herrero" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/felipefjesus/function-runner" />
+
+    <!-- Assistente de instalacao grafico padrao do Windows Installer -->
+    <WixVariable Id="WixUILicenseRtf" Value="licenca.rtf" />
+    <ui:WixUI Id="WixUI_Minimal" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="CompanyFolder" Name="EFM SOFTWARE DEVELOPMENT">
+        <Directory Id="INSTALLFOLDER" Name="Function Runner">
+          <Directory Id="AssetsFolder" Name="assets">
+            <Directory Id="AudioFolder" Name="audio" />
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppProgramsFolder" Name="Function Runner" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainFeature" Title="Function Runner - Graph Parkour" Level="1">
+      <ComponentGroupRef Id="AppBinaries" />
+      <ComponentGroupRef Id="AppAssets" />
+      <ComponentGroupRef Id="AppAudio" />
+      <ComponentGroupRef Id="AppShortcuts" />
+    </Feature>
+
+    <!-- Executavel Release x64, icone e DLLs do Allegro 5.2 -->
+    <ComponentGroup Id="AppBinaries" Directory="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="B7F4A301-1C8D-4B21-9A11-100000000001">
+        <File Id="FunctionRunnerExe" Source="..\FunctionRunner\x64\Release\FunctionRunner.exe" KeyPath="yes" />
+        <RemoveFile Id="RemoveHiscores" Name="hiscores.dat" On="uninstall" />
+      </Component>
+      <Component Id="AppIconFile" Guid="B7F4A301-1C8D-4B21-9A11-100000000002">
+        <File Source="..\FunctionRunner\x64\Release\icone.ico" KeyPath="yes" />
+      </Component>
+      <Component Id="DllAllegro" Guid="B7F4A301-1C8D-4B21-9A11-100000000003">
+        <File Source="..\FunctionRunner\x64\Release\allegro-5.2.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="DllAllegroAcodec" Guid="B7F4A301-1C8D-4B21-9A11-100000000004">
+        <File Source="..\FunctionRunner\x64\Release\allegro_acodec-5.2.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="DllAllegroAudio" Guid="B7F4A301-1C8D-4B21-9A11-100000000005">
+        <File Source="..\FunctionRunner\x64\Release\allegro_audio-5.2.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="DllAllegroFont" Guid="B7F4A301-1C8D-4B21-9A11-100000000006">
+        <File Source="..\FunctionRunner\x64\Release\allegro_font-5.2.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="DllAllegroImage" Guid="B7F4A301-1C8D-4B21-9A11-100000000007">
+        <File Source="..\FunctionRunner\x64\Release\allegro_image-5.2.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="DllAllegroPrimitives" Guid="B7F4A301-1C8D-4B21-9A11-100000000008">
+        <File Source="..\FunctionRunner\x64\Release\allegro_primitives-5.2.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="DllAllegroTtf" Guid="B7F4A301-1C8D-4B21-9A11-100000000009">
+        <File Source="..\FunctionRunner\x64\Release\allegro_ttf-5.2.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="DllVcRuntime" Guid="B7F4A301-1C8D-4B21-9A11-100000000010">
+        <File Source="..\FunctionRunner\x64\Release\vcruntime140.dll" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Sprites PNG e Fontes TTF em assets/ -->
+    <ComponentGroup Id="AppAssets" Directory="AssetsFolder">
+      <Component Id="AssetFundoLab" Guid="B7F4A301-1C8D-4B21-9A11-200000000001">
+        <File Source="..\FunctionRunner\x64\Release\assets\fundo_lab.png" KeyPath="yes" />
+      </Component>
+      <Component Id="AssetFundoMenu" Guid="B7F4A301-1C8D-4B21-9A11-200000000002">
+        <File Source="..\FunctionRunner\x64\Release\assets\fundo_menu.png" KeyPath="yes" />
+      </Component>
+      <Component Id="AssetIconePng" Guid="B7F4A301-1C8D-4B21-9A11-200000000003">
+        <File Source="..\FunctionRunner\x64\Release\assets\icone.png" KeyPath="yes" />
+      </Component>
+      <Component Id="AssetFontBold" Guid="B7F4A301-1C8D-4B21-9A11-200000000004">
+        <File Source="..\FunctionRunner\x64\Release\assets\JetBrainsMono-Bold.ttf" KeyPath="yes" />
+      </Component>
+      <Component Id="AssetFontReg" Guid="B7F4A301-1C8D-4B21-9A11-200000000005">
+        <File Source="..\FunctionRunner\x64\Release\assets\JetBrainsMono-Regular.ttf" KeyPath="yes" />
+      </Component>
+      <Component Id="AssetLapis" Guid="B7F4A301-1C8D-4B21-9A11-200000000006">
+        <File Source="..\FunctionRunner\x64\Release\assets\lapis.png" KeyPath="yes" />
+      </Component>
+      <Component Id="AssetPorta" Guid="B7F4A301-1C8D-4B21-9A11-200000000007">
+        <File Source="..\FunctionRunner\x64\Release\assets\porta.png" KeyPath="yes" />
+      </Component>
+      <Component Id="AssetRobo" Guid="B7F4A301-1C8D-4B21-9A11-200000000008">
+        <File Source="..\FunctionRunner\x64\Release\assets\robo.png" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Arquivos de audio WAV em assets/audio/ -->
+    <ComponentGroup Id="AppAudio" Directory="AudioFolder">
+      <Component Id="AudioBipe" Guid="B7F4A301-1C8D-4B21-9A11-300000000001">
+        <File Source="..\FunctionRunner\x64\Release\assets\audio\bipe.wav" KeyPath="yes" />
+      </Component>
+      <Component Id="AudioConfirmar" Guid="B7F4A301-1C8D-4B21-9A11-300000000002">
+        <File Source="..\FunctionRunner\x64\Release\assets\audio\confirmar.wav" KeyPath="yes" />
+      </Component>
+      <Component Id="AudioGameOver" Guid="B7F4A301-1C8D-4B21-9A11-300000000003">
+        <File Source="..\FunctionRunner\x64\Release\assets\audio\gameover.wav" KeyPath="yes" />
+      </Component>
+      <Component Id="AudioMusica" Guid="B7F4A301-1C8D-4B21-9A11-300000000004">
+        <File Source="..\FunctionRunner\x64\Release\assets\audio\musica_tema.wav" KeyPath="yes" />
+      </Component>
+      <Component Id="AudioPulo" Guid="B7F4A301-1C8D-4B21-9A11-300000000005">
+        <File Source="..\FunctionRunner\x64\Release\assets\audio\pulo.wav" KeyPath="yes" />
+      </Component>
+      <Component Id="AudioVitoria" Guid="B7F4A301-1C8D-4B21-9A11-300000000006">
+        <File Source="..\FunctionRunner\x64\Release\assets\audio\vitoria.wav" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- Atalhos na Area de Trabalho e Menu Iniciar com o icone personalizado -->
+    <ComponentGroup Id="AppShortcuts">
+      <Component Id="StartMenuShortcut" Directory="AppProgramsFolder" Guid="B7F4A301-1C8D-4B21-9A11-400000000001">
+        <Shortcut Id="StartMenuAppShortcut"
+                  Name="Function Runner"
+                  Description="Function Runner - Graph Parkour"
+                  Target="[#FunctionRunnerExe]"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon.ico" />
+        <RemoveFolder Id="CleanAppProgramsFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\EFM SOFTWARE DEVELOPMENT\Function Runner" Name="StartMenuInstalled" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="B7F4A301-1C8D-4B21-9A11-400000000002">
+        <Shortcut Id="DesktopAppShortcut"
+                  Name="Function Runner"
+                  Description="Function Runner - Graph Parkour"
+                  Target="[#FunctionRunnerExe]"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon.ico" />
+        <RegistryValue Root="HKCU" Key="Software\EFM SOFTWARE DEVELOPMENT\Function Runner" Name="DesktopInstalled" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Package>
+</Wix>
