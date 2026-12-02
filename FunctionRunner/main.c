@@ -96,5 +96,10 @@ int main(void) {
     al_destroy_timer(timer);
     al_destroy_display(janela);
 
+    al_shutdown_ttf_addon();
+    al_shutdown_font_addon();
+    al_shutdown_image_addon();
+    al_shutdown_primitives_addon();
+
     return 0;
 }

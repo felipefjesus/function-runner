@@ -31,16 +31,16 @@ void carregar_recursos(Recursos* r) {
 void liberar_recursos(Recursos* r) {
     liberar_audio(&r->audio);
 
-    if (r->fonte_pequena) al_destroy_font(r->fonte_pequena);
-    if (r->fonte)         al_destroy_font(r->fonte);
-    if (r->fonte_grande)  al_destroy_font(r->fonte_grande);
-    if (r->fonte_titulo)  al_destroy_font(r->fonte_titulo);
+    if (r->fonte_pequena) { al_destroy_font(r->fonte_pequena); r->fonte_pequena = NULL; }
+    if (r->fonte)         { al_destroy_font(r->fonte);         r->fonte = NULL; }
+    if (r->fonte_grande)  { al_destroy_font(r->fonte_grande);  r->fonte_grande = NULL; }
+    if (r->fonte_titulo)  { al_destroy_font(r->fonte_titulo);  r->fonte_titulo = NULL; }
 
-    if (r->robo)       al_destroy_bitmap(r->robo);
-    if (r->fundo_lab)  al_destroy_bitmap(r->fundo_lab);
-    if (r->fundo_menu) al_destroy_bitmap(r->fundo_menu);
-    if (r->lapis)      al_destroy_bitmap(r->lapis);
-    if (r->porta)      al_destroy_bitmap(r->porta);
+    if (r->robo)       { al_destroy_bitmap(r->robo);       r->robo = NULL; }
+    if (r->fundo_lab)  { al_destroy_bitmap(r->fundo_lab);  r->fundo_lab = NULL; }
+    if (r->fundo_menu) { al_destroy_bitmap(r->fundo_menu); r->fundo_menu = NULL; }
+    if (r->lapis)      { al_destroy_bitmap(r->lapis);      r->lapis = NULL; }
+    if (r->porta)      { al_destroy_bitmap(r->porta);      r->porta = NULL; }
 }
 
 void reiniciar_fase(Jogo* j) {
