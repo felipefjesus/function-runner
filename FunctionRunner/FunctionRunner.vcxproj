@@ -162,6 +162,12 @@
     <ClInclude Include="audio.h" />
     <ClInclude Include="jogo.h" />
   </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="recursos.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="icone.ico" />
+  </ItemGroup>
   <PropertyGroup>
     <Allegro_AddonPrimitives>true</Allegro_AddonPrimitives>
     <Allegro_AddonFont>true</Allegro_AddonFont>

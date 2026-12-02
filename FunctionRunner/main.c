@@ -31,6 +31,13 @@ int main(void) {
     if (!janela) return 1;
     al_set_window_title(janela, "Function Runner - Graph Parkour");
 
+    // Aplica o icone personalizado na janela e barra de tarefas
+    ALLEGRO_BITMAP* icone = al_load_bitmap("assets/icone.png");
+    if (icone) {
+        al_set_display_icon(janela, icone);
+        al_destroy_bitmap(icone);
+    }
+
     ALLEGRO_TIMER* timer = al_create_timer(1.0 / FPS);
     if (!timer) {
         al_destroy_display(janela);
