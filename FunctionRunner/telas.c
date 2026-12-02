@@ -36,6 +36,16 @@ static void desenhar_botao_menu(ALLEGRO_FONT* fonte, float x0, float y0, float x
                  (x0 + x1) / 2.0f, ty, ALLEGRO_ALIGN_CENTRE, texto);
 }
 
+static ALLEGRO_COLOR cor_do_rank(char rank) {
+    switch (rank) {
+        case 'S': return al_map_rgb(255, 220, 70);
+        case 'A': return al_map_rgb(100, 245, 150);
+        case 'B': return al_map_rgb(110, 200, 255);
+        case 'C': return al_map_rgb(245, 160, 90);
+        default:  return al_map_rgb(160, 170, 190);
+    }
+}
+
 static void desenhar_fundo_menu(const Recursos* r) {
     if (r->fundo_menu) {
         al_draw_bitmap(r->fundo_menu, 0, 0, 0);
@@ -93,6 +103,18 @@ void desenhar_tela_menu(const Jogo* j, const Recursos* r) {
     desenhar_botao_menu(r->fonte, 280, 380, 520, 432, "Como Jogar", 0, j->mouse_x, j->mouse_y);
     desenhar_botao_menu(r->fonte, 280, 445, 520, 497, "Sair", 2, j->mouse_x, j->mouse_y);
 
+    // Resumo dos recordes salvos em disco (Cartao 14)
+    char resumo[96];
+    int concluidas = fases_concluidas_recordes(&j->recordes);
+    if (concluidas > 0) {
+        snprintf(resumo, sizeof(resumo), "Hi-Score Total: %d pts  •  Fases concluídas: %d/%d",
+                 pontuacao_total_recordes(&j->recordes), concluidas, NUM_FASES);
+        al_draw_text(r->fonte_pequena, al_map_rgb(255, 220, 90), 400, 524, ALLEGRO_ALIGN_CENTRE, resumo);
+    } else {
+        al_draw_text(r->fonte_pequena, al_map_rgb(165, 185, 215), 400, 524, ALLEGRO_ALIGN_CENTRE,
+                     "Hi-Score Total: 0 pts  •  Conclua fases para salvar recordes");
+    }
+
     al_draw_text(r->fonte_pequena, al_map_rgb(160, 170, 190), 400, 560, ALLEGRO_ALIGN_CENTRE,
                  "Projeto Integrador II  •  ENTER jogar  •  ESC sair");
 }
@@ -103,6 +125,7 @@ void desenhar_tela_selecao(const Jogo* j, const Recursos* r) {
 
     for (int i = 0; i < NUM_FASES; i++) {
         const Fase* f = &FASES[i];
+        const RecordeFase* rec = &j->recordes.fases[i];
         float x0 = 40.0f + (i % 2) * 370.0f;
         float y0 = 120.0f + (i / 2) * 190.0f;
         float x1 = x0 + 350.0f;
@@ -112,15 +135,24 @@ void desenhar_tela_selecao(const Jogo* j, const Recursos* r) {
         ALLEGRO_COLOR borda = hover ? al_map_rgb(255, 210, 80) : al_map_rgb(80, 140, 240);
         desenhar_painel(x0, y0, x1, y1, borda);
 
-        al_draw_text(r->fonte, al_map_rgb(230, 236, 250), x0 + 18, y0 + 16, 0, f->titulo);
-        al_draw_text(r->fonte, al_map_rgb(255, 220, 90), x0 + 18, y0 + 50, 0, f->formula);
+        al_draw_text(r->fonte, al_map_rgb(230, 236, 250), x0 + 18, y0 + 14, 0, f->titulo);
+        al_draw_text(r->fonte, al_map_rgb(255, 220, 90), x0 + 18, y0 + 44, 0, f->formula);
 
-        char info[64];
+        char info[96];
         snprintf(info, sizeof(info), "Tempo limite: %.0f s", f->tempo_limite);
-        al_draw_text(r->fonte_pequena, al_map_rgb(200, 210, 230), x0 + 18, y0 + 96, 0, info);
+        al_draw_text(r->fonte_pequena, al_map_rgb(200, 210, 230), x0 + 18, y0 + 78, 0, info);
+
+        if (rec->concluida) {
+            snprintf(info, sizeof(info), "Recorde: %d pts (Rank %c) • %.1fs",
+                     rec->melhor_pontuacao, rec->melhor_rank, rec->melhor_tempo);
+            al_draw_text(r->fonte_pequena, cor_do_rank(rec->melhor_rank), x0 + 18, y0 + 104, 0, info);
+        } else {
+            al_draw_text(r->fonte_pequena, al_map_rgb(155, 165, 185), x0 + 18, y0 + 104, 0,
+                         "Recorde: --- (não concluída)");
+        }
 
         snprintf(info, sizeof(info), "Tecla [%d] ou clique para jogar", i + 1);
-        al_draw_text(r->fonte_pequena, al_map_rgb(150, 180, 220), x0 + 18, y0 + 132, 0, info);
+        al_draw_text(r->fonte_pequena, al_map_rgb(150, 180, 220), x0 + 18, y0 + 136, 0, info);
     }
 
     desenhar_botao_menu(r->fonte, 280, 520, 520, 572, "Voltar", 0, j->mouse_x, j->mouse_y);
@@ -164,16 +196,6 @@ void desenhar_tela_pausa(const Jogo* j, const Recursos* r) {
     desenhar_botao_menu(r->fonte, 280, 240, 520, 292, "Continuar", 1, j->mouse_x, j->mouse_y);
     desenhar_botao_menu(r->fonte, 280, 305, 520, 357, "Reiniciar Fase", 0, j->mouse_x, j->mouse_y);
     desenhar_botao_menu(r->fonte, 280, 370, 520, 422, "Menu Principal", 2, j->mouse_x, j->mouse_y);
-}
-
-static ALLEGRO_COLOR cor_do_rank(char rank) {
-    switch (rank) {
-        case 'S': return al_map_rgb(255, 220, 70);
-        case 'A': return al_map_rgb(100, 245, 150);
-        case 'B': return al_map_rgb(110, 200, 255);
-        case 'C': return al_map_rgb(245, 160, 90);
-        default:  return al_map_rgb(160, 170, 190);
-    }
 }
 
 void desenhar_tela_vitoria(const Jogo* j, const Recursos* r) {
@@ -221,6 +243,11 @@ void desenhar_tela_vitoria(const Jogo* j, const Recursos* r) {
     snprintf(texto_rank, sizeof(texto_rank), "%c", res->rank);
     al_draw_text(r->fonte_titulo, cor_rank, 580, 296, ALLEGRO_ALIGN_CENTRE, texto_rank);
 
+    if (j->novo_recorde) {
+        al_draw_text(r->fonte_pequena, al_map_rgb(255, 225, 80), 400, 404, ALLEGRO_ALIGN_CENTRE,
+                     "NOVO RECORDE SALVO EM DISCO!");
+    }
+
     const char* texto_avancar = (j->fase_atual + 1 < NUM_FASES) ? "Próxima" : "Finalizar";
     desenhar_botao_menu(r->fonte, 150, 432, 310, 482, texto_avancar, 1, j->mouse_x, j->mouse_y);
     desenhar_botao_menu(r->fonte, 320, 432, 480, 482, "Repetir", 0, j->mouse_x, j->mouse_y);
@@ -248,18 +275,32 @@ void desenhar_tela_game_over(const Jogo* j, const Recursos* r) {
 }
 
 void desenhar_tela_fim(const Jogo* j, const Recursos* r) {
-    desenhar_fundo_menu(r);
-    desenhar_painel(100, 110, 700, 490, al_map_rgb(255, 210, 80));
-    al_draw_text(r->fonte_titulo, al_map_rgb(255, 220, 90), 400, 145, ALLEGRO_ALIGN_CENTRE, "LABORATÓRIO CONCLUÍDO!");
-    al_draw_text(r->fonte, al_map_rgb(220, 230, 245), 400, 225, ALLEGRO_ALIGN_CENTRE,
-                 "Parabéns! Você venceu todas as 4 fases do jogo:");
-    al_draw_text(r->fonte_pequena, al_map_rgb(120, 225, 255), 400, 275, ALLEGRO_ALIGN_CENTRE,
-                 "1. Função Constante   •   2. Função Afim");
-    al_draw_text(r->fonte_pequena, al_map_rgb(120, 225, 255), 400, 305, ALLEGRO_ALIGN_CENTRE,
-                 "3. Função Quadrática  •   4. Função Senoidal");
+    char linha[96];
 
-    desenhar_botao_menu(r->fonte, 200, 390, 390, 442, "Selecionar Fase", 0, j->mouse_x, j->mouse_y);
-    desenhar_botao_menu(r->fonte, 410, 390, 600, 442, "Menu Principal", 1, j->mouse_x, j->mouse_y);
+    desenhar_fundo_menu(r);
+    desenhar_painel(80, 80, 720, 520, al_map_rgb(255, 210, 80));
+    al_draw_text(r->fonte_titulo, al_map_rgb(255, 220, 90), 400, 106, ALLEGRO_ALIGN_CENTRE, "LABORATÓRIO CONCLUÍDO!");
+    al_draw_text(r->fonte, al_map_rgb(220, 230, 245), 400, 168, ALLEGRO_ALIGN_CENTRE,
+                 "Parabéns! Resumo dos seus recordes:");
+
+    for (int i = 0; i < NUM_FASES; i++) {
+        const RecordeFase* rec = &j->recordes.fases[i];
+        float y = 212.0f + i * 32.0f;
+        if (rec->concluida) {
+            snprintf(linha, sizeof(linha), "%s  •  %d pts (Rank %c)  •  %.1fs",
+                     FASES[i].titulo, rec->melhor_pontuacao, rec->melhor_rank, rec->melhor_tempo);
+            al_draw_text(r->fonte_pequena, cor_do_rank(rec->melhor_rank), 400, y, ALLEGRO_ALIGN_CENTRE, linha);
+        } else {
+            snprintf(linha, sizeof(linha), "%s  •  Sem recorde", FASES[i].titulo);
+            al_draw_text(r->fonte_pequena, al_map_rgb(160, 170, 190), 400, y, ALLEGRO_ALIGN_CENTRE, linha);
+        }
+    }
+
+    snprintf(linha, sizeof(linha), "Pontuação Total Acumulada: %d pts", pontuacao_total_recordes(&j->recordes));
+    al_draw_text(r->fonte, al_map_rgb(110, 255, 160), 400, 355, ALLEGRO_ALIGN_CENTRE, linha);
+
+    desenhar_botao_menu(r->fonte, 200, 420, 390, 472, "Selecionar Fase", 0, j->mouse_x, j->mouse_y);
+    desenhar_botao_menu(r->fonte, 410, 420, 600, 472, "Menu Principal", 1, j->mouse_x, j->mouse_y);
 }
 
 void processar_clique_telas(Jogo* j, int mx, int my) {
@@ -322,7 +363,7 @@ void processar_clique_telas(Jogo* j, int mx, int my) {
             break;
 
         case FIM_DE_JOGO:
-            if (my >= 390 && my <= 442) {
+            if (my >= 420 && my <= 472) {
                 if (mx >= 200 && mx <= 390) j->estado = SELECAO_FASE;
                 else if (mx >= 410 && mx <= 600) j->estado = MENU;
             }

@@ -58,6 +58,7 @@ void reiniciar_fase(Jogo* j) {
     j->tempo_restante = f->tempo_limite;
     j->tentativas++;
     j->projecoes = 0;
+    j->novo_recorde = false;
     j->estado = JOGANDO;
 }
 
@@ -70,6 +71,7 @@ void iniciar_fase(Jogo* j, int fase) {
 
 void inicializar_jogo(Jogo* j) {
     memset(j, 0, sizeof(*j));
+    carregar_recordes(&j->recordes);
     j->estado = MENU;
     j->rodando = true;
 }
@@ -214,7 +216,9 @@ void atualizar_jogo(Jogo* j, float dt) {
     // Chegada na porta de saida da plataforma direita
     float topo_dir = unidade_para_px_y(f->origem_y, f->altura_direita);
     if (jogador_na_porta(j->jogador.x, j->jogador.y, j->jogador.no_chao, topo_dir)) {
+        float tempo_gasto = f->tempo_limite - j->tempo_restante;
         j->ultimo_resultado = calcular_pontuacao_fase(j->tempo_restante, f->tempo_limite, j->tentativas, j->projecoes);
+        j->novo_recorde = registrar_recorde(&j->recordes, j->fase_atual, j->ultimo_resultado.total, tempo_gasto, j->ultimo_resultado.rank);
         j->estado = VITORIA;
     }
 }

@@ -144,6 +144,7 @@
     <ClCompile Include="modal.c" />
     <ClCompile Include="telas.c" />
     <ClCompile Include="pontuacao.c" />
+    <ClCompile Include="recordes.c" />
     <ClCompile Include="jogo.c" />
   </ItemGroup>
   <ItemGroup>
@@ -156,6 +157,7 @@
     <ClInclude Include="modal.h" />
     <ClInclude Include="telas.h" />
     <ClInclude Include="pontuacao.h" />
+    <ClInclude Include="recordes.h" />
     <ClInclude Include="jogo.h" />
   </ItemGroup>
   <PropertyGroup>

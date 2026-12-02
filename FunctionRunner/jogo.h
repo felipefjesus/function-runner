@@ -8,6 +8,7 @@
 #include "fase.h"
 #include "jogador.h"
 #include "pontuacao.h"
+#include "recordes.h"
 
 // Recursos graficos e fontes carregados na inicializacao
 typedef struct {
@@ -39,6 +40,8 @@ typedef struct {
     int tentativas;
     int projecoes;
     ResultadoFase ultimo_resultado;
+    DadosRecordes recordes;
+    bool novo_recorde;
     MotivoDerrota motivo;
     int mouse_x;
     int mouse_y;
