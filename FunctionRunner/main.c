@@ -54,6 +54,7 @@ int main(void) {
 
     Jogo jogo;
     inicializar_jogo(&jogo);
+    jogo.audio = &recursos.audio;
 
     bool redesenhar = true;
     double tempo_anterior = al_get_time();

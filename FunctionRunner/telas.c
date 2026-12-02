@@ -80,8 +80,14 @@ void desenhar_hud(const Jogo* j, const Recursos* r) {
         bool perto = perto_do_lapis(j->jogador.x, j->jogador.no_chao);
         const char* ajuda = perto
             ? "[E] ou clique no lápis: projetar função"
-            : "A/D: mover | ESPAÇO: pular | R: reiniciar | ESC: pausa";
+            : "A/D: mover | ESPAÇO: pular | R: reiniciar | M: som | ESC: pausa";
         al_draw_text(r->fonte_pequena, al_map_rgb(220, 225, 240), 12, ALTURA - 22, 0, ajuda);
+
+        if (r->audio.disponivel) {
+            const char* status_som = r->audio.mudo ? "Som: OFF [M]" : "Som: ON [M]";
+            ALLEGRO_COLOR cor_som = r->audio.mudo ? al_map_rgb(230, 120, 120) : al_map_rgb(130, 230, 160);
+            al_draw_text(r->fonte_pequena, cor_som, LARGURA - 12, ALTURA - 22, ALLEGRO_ALIGN_RIGHT, status_som);
+        }
     }
 }
 

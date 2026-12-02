@@ -16,6 +16,7 @@ void abrir_modal(Jogo* j) {
     j->tecla_A = false;
     j->tecla_D = false;
     j->jogador.vx = 0.0f;
+    tocar_som_bipe(j->audio);
 }
 
 void confirmar_funcao(Jogo* j) {
@@ -25,6 +26,7 @@ void confirmar_funcao(Jogo* j) {
     j->rampa_solida = true;
     j->projecoes++;
     j->modal_aberta = false;
+    tocar_som_confirmar(j->audio);
 }
 
 void ajustar_coeficiente(Jogo* j, int indice, int sinal) {
@@ -35,6 +37,7 @@ void ajustar_coeficiente(Jogo* j, int indice, int sinal) {
     j->coef[indice] += sinal * f->passo_coef[indice];
     if (j->coef[indice] > 20.0f) j->coef[indice] = 20.0f;
     if (j->coef[indice] < -20.0f) j->coef[indice] = -20.0f;
+    tocar_som_bipe(j->audio);
 }
 
 void processar_tecla_modal(Jogo* j, int tecla) {

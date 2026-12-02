@@ -9,8 +9,9 @@
 #include "jogador.h"
 #include "pontuacao.h"
 #include "recordes.h"
+#include "audio.h"
 
-// Recursos graficos e fontes carregados na inicializacao
+// Recursos graficos, fontes e audio carregados na inicializacao
 typedef struct {
     ALLEGRO_FONT* fonte_pequena;
     ALLEGRO_FONT* fonte;
@@ -21,6 +22,7 @@ typedef struct {
     ALLEGRO_BITMAP* fundo_menu;
     ALLEGRO_BITMAP* lapis;
     ALLEGRO_BITMAP* porta;
+    SistemaAudio audio;
 } Recursos;
 
 // Estrutura central com o estado atual da partida
@@ -43,6 +45,7 @@ typedef struct {
     DadosRecordes recordes;
     bool novo_recorde;
     MotivoDerrota motivo;
+    SistemaAudio* audio;
     int mouse_x;
     int mouse_y;
 } Jogo;

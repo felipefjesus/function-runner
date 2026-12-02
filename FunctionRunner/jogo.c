@@ -24,9 +24,13 @@ void carregar_recursos(Recursos* r) {
     r->fundo_menu = al_load_bitmap("assets/fundo_menu.png");
     r->lapis      = al_load_bitmap("assets/lapis.png");
     r->porta      = al_load_bitmap("assets/porta.png");
+
+    inicializar_audio(&r->audio);
 }
 
 void liberar_recursos(Recursos* r) {
+    liberar_audio(&r->audio);
+
     if (r->fonte_pequena) al_destroy_font(r->fonte_pequena);
     if (r->fonte)         al_destroy_font(r->fonte);
     if (r->fonte_grande)  al_destroy_font(r->fonte_grande);
@@ -77,6 +81,11 @@ void inicializar_jogo(Jogo* j) {
 }
 
 void processar_tecla_down(Jogo* j, int tecla) {
+    if (tecla == ALLEGRO_KEY_M) {
+        alternar_mudo_audio(j->audio);
+        return;
+    }
+
     switch (j->estado) {
         case MENU:
             if (tecla == ALLEGRO_KEY_ENTER || tecla == ALLEGRO_KEY_SPACE) iniciar_fase(j, 0);
@@ -113,6 +122,7 @@ void processar_tecla_down(Jogo* j, int tecla) {
                     if (j->jogador.no_chao) {
                         j->jogador.vy = FORCA_PULO;
                         j->jogador.no_chao = false;
+                        tocar_som_pulo(j->audio);
                     }
                 } else if (tecla == ALLEGRO_KEY_R) {
                     reiniciar_fase(j);
@@ -185,6 +195,7 @@ void atualizar_jogo(Jogo* j, float dt) {
         j->tempo_restante = 0.0f;
         j->motivo = MORTE_TEMPO;
         j->estado = GAME_OVER;
+        tocar_som_gameover(j->audio);
         return;
     }
 
@@ -201,6 +212,7 @@ void atualizar_jogo(Jogo* j, float dt) {
     if (colide_obstaculo(f, j->jogador.x, j->jogador.y)) {
         j->motivo = MORTE_OBSTACULO;
         j->estado = GAME_OVER;
+        tocar_som_gameover(j->audio);
         return;
     }
 
@@ -210,6 +222,7 @@ void atualizar_jogo(Jogo* j, float dt) {
          j->jogador.x < VAO_FIM) || j->jogador.y > ALTURA) {
         j->motivo = MORTE_ABISMO;
         j->estado = GAME_OVER;
+        tocar_som_gameover(j->audio);
         return;
     }
 
@@ -220,6 +233,7 @@ void atualizar_jogo(Jogo* j, float dt) {
         j->ultimo_resultado = calcular_pontuacao_fase(j->tempo_restante, f->tempo_limite, j->tentativas, j->projecoes);
         j->novo_recorde = registrar_recorde(&j->recordes, j->fase_atual, j->ultimo_resultado.total, tempo_gasto, j->ultimo_resultado.rank);
         j->estado = VITORIA;
+        tocar_som_vitoria(j->audio);
     }
 }
 
